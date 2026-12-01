@@ -1,145 +1,177 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assest/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
-  <link rel="stylesheet" href="assest/style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Document</title>
+  </head>
 
-  <title>Document</title>
-</head>
+  <body>
+    <header class="h-18 bg-[#F8F8F8] flex justify-between items-center px-14">
+      <img src="assest/logo.png" class="h-full" alt="logo" />
+      <nav class="flex gap-5">
+        <a class="hover:bg-[#87C38F] p-2 rounded-xl" href="#"> Dashbord</a>
+        <a class="hover:bg-[#87C38F] p-2 rounded-xl" href="#"> meteo</a>
+        <a class="hover:bg-[#87C38F] p-2 rounded-xl" href="#">
+          Plant Inventory</a
+        >
+      </nav>
+      <button class="hover:bg-[#87C38F] p-2 rounded-xl" id="btn-notification">
+        <i class="fa-solid fa-bell"></i>
+      </button>
+    </header>
 
-<body>
-  <header class="h-18 bg-[#F8F8F8] flex justify-between items-center px-14">
-      <img src="assest/logo.png" class="h-full" alt="logo">
-    <nav class="flex gap-5">
-      <a class="hover:bg-[#87C38F] p-2 rounded-xl" href="#"> Dashbord</a>
-      <a class="hover:bg-[#87C38F] p-2 rounded-xl" href="#"> meteo</a>
-      <a class="hover:bg-[#87C38F] p-2 rounded-xl" href="#"> Plant Inventory</a>
-    </nav>
-    <button  class="hover:bg-[#87C38F] p-2 rounded-xl" id="btn-notification"><i class="fa-solid fa-bell"></i></button>
-  </header>
-
-  <main>
-    <section class="bg-gray-100 h-40 flex justify-between items-center px-14">
-      <div class="">
+    <main class="bg-gray-100">
+      <section class="bg-gray-100 h-40 flex flex-col justify-center px-14">
         <p class="text-gray-700">YOUR NURSERY, AT A GLANCE</p>
         <h1 class="text-3xl">Good morning, Green Keeper!</h1>
-        <p class="text-gray-700">Here's what's happening in your nursery today.</p>
-      </div>
-    </section>
+        <p class="text-gray-700">
+          Here's what's happening in your nursery today.
+        </p>
+      </section>
 
+      <section
+        class="h-70 w-full bg-[url('./assest/plante.webp')] bg-cover bg-center bg-no-repeat flex justify-evenly items-center"
+      >
+        <article
+          class="bg-[#F8F8F8] relative bg-white w-xs h-7/12 rounded-xl flex flex-col justify-center gap-3 px-4"
+        >
+          <p class="">Total Plant References</p>
+          <h3 class="text-3xl">24 <span class="text-gray-700">plants</span></h3>
+          <i
+            class="fa-brands fa-square-pied-piper text-xl absolute top-3 right-3"
+          ></i>
+        </article>
+        <article
+          class="bg-[#F8F8F8] relative w-xs h-7/12 rounded-xl flex flex-col justify-center gap-3 px-4"
+        >
+          <p class="">Total Stock</p>
+          <h3 class="text-3xl">250 <span class="text-gray-700">units</span></h3>
+          <i class="fa-solid fa-box-open text-xl absolute top-3 right-3"></i>
+        </article>
+        <article
+          class="bg-[#F8F8F8] relative w-xs h-7/12 rounded-xl flex flex-col justify-center gap-3 px-4"
+        >
+          <p class="">Total Inventory Value</p>
+          <h3 class="text-3xl">18,450 <span class="text-gray-700">DH</span></h3>
+          <i class="fa-solid fa-credit-card text-xl absolute top-3 right-3"></i>
+        </article>
+      </section>
 
-    <section class="h-70 w-full bg-[url('./assest/plante.webp')] bg-cover bg-center bg-no-repeat  flex justify-evenly items-center">
-      <article class="bg-[#F8F8F8] relative  bg-white w-xs h-7/12 rounded-xl flex flex-col justify-center gap-3 px-4">
-        <p class="">Total Plant References</p>
-        <h3 class="text-xl"> 24 <span class="text-gray-700">plants</span></h3>
-        <i class="fa-brands fa-square-pied-piper text-xl  absolute top-3 right-3"></i>
-      </article>
-      <article class="bg-[#F8F8F8] relative   w-xs h-7/12 rounded-xl flex flex-col justify-center gap-3 px-4">
-        <p class="">Total Stock</p>
-      <h3 class="text-xl"> 250 <span class="text-gray-700">units</span></h3>
-         <i class="fa-solid fa-box-open text-xl  absolute top-3 right-3"></i>
-      </article>
-      <article class="bg-[#F8F8F8] relative w-xs h-7/12 rounded-xl flex flex-col justify-center gap-3 px-4">
-        <p class="">Total Inventory Value</p>
-       <h3 class="text-xl"> 18,450 <span class="text-gray-700">DH</span></h3>
-         <i class="fa-solid fa-credit-card text-xl  absolute top-3 right-3"></i>
-      </article>
-    </section>
+      <!-- <p>==================================================================================================</p> -->
 
+      <section class="bg-[#C8D6BE] h-50 flex justify-around p-4 m-8 rounded-xl">
+        <div class="flex flex-col gap-10 justify-start p-1">
+          <select class="p-2 rounded-xl bg-gray-200 focus:outline-none" id="">
+            <option value="all">all</option>
+            <option value="all">bnimzlal</option>
+          </select>
 
-    <!-- <p>==================================================================================================</p> -->
-
-
-    <section class="bg-sky-200 h-60 flex justify-around">
-      <div class="flex flex-col gap-8 justify-center p-4">
-       <select  name="" id="">
-        <option value="all">all</option>
-        <option value="all">bnimzlal</option>
-       </select>
-
-        <div class="">
-        <strong class="text-xl ">24</strong>
-        <i class="fa-solid fa-temperature-high"></i>
-        </div>
-        <P class="">Partly cloudy</P>
-      </div>
-      <div class="flex flex-col gap-8 justify-center p-4">
-        <p>wind speed</p>
-      </div>
-      <div>
-         <p>perciption</p>
-        </div>
-        <div>
-          <p>today</p>
-          <div>
-            <icon
-            <p></p>
+          <div class="border-4 border-gray-300 p-4 rounded-xl">
+            <strong class="text-4xl">24</strong>
+            <i class="fa-solid fa-temperature-high text-xl"></i>
           </div>
         </div>
+        <div class="flex flex-col gap-10 justify-start p-4">
+          <div class="flex items-center gap-2 text-xl">
+            <i class="fa-solid fa-wind text-xl"></i>
+            <p>wind speed</p>
+          </div>
+          <div class="flex border-4 border-gray-300 rounded-xl p-4">
+            <strong class="text-3xl">12</strong>
+            <p class="text-3xl">km/h</p>
+          </div>
+        </div>
+        <div>
+          <div class="flex flex-col gap-10 justify-start p-4">
+            <div class="flex items-center gap-2 text-xl">
+              <i class="fa-solid fa-droplet text-xl"></i>
+              <p>perciption</p>
+            </div>
+            <div class="flex border-4 border-gray-300 rounded-xl p-4">
+              <strong class="text-3xl">10</strong>
+              <p class="text-3xl">%</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- <p>==================================================================================================</p> -->
+      <!-- recherche et filtres -->
+      <section
+        class="bg-gray-100 h-20 flex  gap-2 justify-between px-14"
+      >
+      <div class="h-20 flex flex-col gap-2 justify-center ">
+        <p class="text-4xl">Plant Inventory</p>
+        <p class="text-gray-700">A little green, a lot of possibility.</p>
+      </div>
+       <button class="w-40 h-15 bg-[#87C38F] rounded-xl hover:translate-1">
+          <i class="fa-solid fa-plus"></i>Add New Plant
+        </button>
+      </section>
 
-    </section>
-    <!-- <p>==================================================================================================</p> -->
-    <section>
-      <h2>Plant Inventory</h2>
-      <p>A little green, a lot of possibility.</p>
-      <address>
-        <button><a href=""></a>add plante </button>
-        <input type="text">
-        <select name="" id="">
-          <option value="all">all</option>
-          <option value="all">bnimzlal</option>
+      <section class="flex justify-around items-center h-20 m-2">
+        <div
+          class="h-15 border-2 border-gray-500 p-2 rounded-xl flex items-center gap-2"
+        >
+          <i class="fa-solid fa-magnifying-glass text-xl"></i>
+          <input
+            class="focus:outline-none"
+            type="search"
+            id="search-plant"
+            placeholder="Rechercher une plante..."
+          />
+        </div>
+
+        <select
+          class="h-15 border-2 border-gray-500 p-2 rounded-xl focus:outline-none"
+          id="filter-category"
+        >
+          <option value="all">Toutes les categories</option>
+          <option value="Aromatique">Aromatique</option>
+          <option value="Plante d'interieur">Plante d'interieur</option>
+          <option value="Arbre fruitier">Arbre fruitier</option>
+          <option value="Succulente">Succulente</option>
+          <option value="Plante ornementale">Plante ornementale</option>
         </select>
-        <select name="" id="">
-          <option value="all">all</option>
-          <option value="all">bnimzlal</option>
+
+        <select
+          id="sort-plants"
+          class="h-15 border-2 border-gray-500 p-2 rounded-xl focus:outline-none"
+        >
+          <option value="name-asc">Nom A - Z</option>
+          <option value="name-desc">Nom Z - A</option>
+          <option value="price-asc">Prix croissant</option>
+          <option value="price-desc">Prix decroissant</option>
+          <option value="quantity-asc">Quantite croissante</option>
+          <option value="quantity-desc">Quantite decroissante</option>
         </select>
-        <article>
-          <img src="" alt="">
-          <p>titre</p>
-          <i>paragraphe</i>
-          <P>stock</P>
-          <h3> prix</h3>
-          <P>STATATATAT</P>
-          <button><a href=""></a>Edit</button>
-          <button><a href=""></a>supprimer</button>
-        </article>
-        <article>
-          <img src="" alt="">
-          <p>titre</p>
-          <i>paragraphe</i>
-          <P>stock</P>
-          <h3> prix</h3>
-          <P>STATATATAT</P>
-          <button><a href=""></a>Edit</button>
-          <button><a href=""></a>supprimer</button>
-        </article>
-        <article>
-          <img src="" alt="">
-          <p>titre</p>
-          <i>paragraphe</i>
-          <P>stock</P>
-          <h3> prix</h3>
-          <P>STATATATAT</P>
-          <button><a href=""></a>Edit</button>
-          <button><a href=""></a>supprimer</button>
-        </article>
-        <article>
-          <img src="" alt="">
-          <p>titre</p>
-          <i>paragraphe</i>
-          <P>stock</P>
-          <h3> prix</h3>
-          <P>STATATATAT</P>
-          <button><a href=""></a>Edit</button>
-          <button><a href=""></a>supprimer</button>
-        </article>
+      </section>
 
-    </section>
-  </main>
-</body>
-
+      <!-- affichage des plantes -->
+      <section id="plants-container" class="" aria-live="polite">
+        <article class="h-50 w-20 flex flex-col ">
+          <img src="${p.image}" alt="Monstera" />
+          <div class="plant-info">
+            <h3>${p.name}</h3>
+            <p>Catégorie : ${p.category}</p>
+            <p>Exposition : ${p.exposition}</p>
+            <p>Quantité :${p.quantity}</p>
+            <p>Prix :${p.price}</p>
+            <span class="">En stock</span>
+            <div class="">
+              <button type="button">Modifier</button>
+              <button type="button">Supprimer</button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
 </html>
