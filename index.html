@@ -13,22 +13,20 @@
     <title>Document</title>
   </head>
 
-  <body>
-    <header class="h-18 bg-[#F8F8F8] flex justify-between items-center px-14">
+  <body class="bg-gray-100">
+    <header class="h-18 bg-[#C8D6BE] flex justify-between items-center px-14 rounded-4xl mt-4 mr-4 ml-4">
       <img src="assest/logo.png" class="h-full" alt="logo" />
       <nav class="flex gap-5">
         <a class="hover:bg-[#87C38F] p-2 rounded-xl" href="#"> Dashbord</a>
         <a class="hover:bg-[#87C38F] p-2 rounded-xl" href="#"> meteo</a>
-        <a class="hover:bg-[#87C38F] p-2 rounded-xl" href="#">
-          Plant Inventory</a
-        >
+        <a class="hover:bg-[#87C38F] p-2 rounded-xl" href="#">Plant Inventory</a>
       </nav>
       <button class="hover:bg-[#87C38F] p-2 rounded-xl" id="btn-notification">
         <i class="fa-solid fa-bell"></i>
       </button>
     </header>
 
-    <main class="bg-gray-100">
+    <main class="">
       <section class="bg-gray-100 h-40 flex flex-col justify-center px-14">
         <p class="text-gray-700">YOUR NURSERY, AT A GLANCE</p>
         <h1 class="text-3xl">Good morning, Green Keeper!</h1>
@@ -38,10 +36,10 @@
       </section>
 
       <section
-        class="h-70 w-full bg-[url('./assest/plante.webp')] bg-cover bg-center bg-no-repeat flex justify-evenly items-center"
+        class="h-70  bg-[url('./assest/plante.webp')] bg-cover bg-center  flex justify-evenly items-center rounded-4xl mt-4 mr-4 ml-4 "
       >
         <article
-          class="bg-[#F8F8F8] relative bg-white w-xs h-7/12 rounded-xl flex flex-col justify-center gap-3 px-4"
+          class="bg-white/50 relative bg-white w-xs h-7/12 rounded-xl flex flex-col justify-center gap-3 px-4"
         >
           <p class="">Total Plant References</p>
           <h3 class="text-3xl">24 <span class="text-gray-700">plants</span></h3>
@@ -50,14 +48,14 @@
           ></i>
         </article>
         <article
-          class="bg-[#F8F8F8] relative w-xs h-7/12 rounded-xl flex flex-col justify-center gap-3 px-4"
+          class="bg-white/50 relative w-xs h-7/12 rounded-xl flex flex-col justify-center gap-3 px-4"
         >
           <p class="">Total Stock</p>
           <h3 class="text-3xl">250 <span class="text-gray-700">units</span></h3>
           <i class="fa-solid fa-box-open text-xl absolute top-3 right-3"></i>
         </article>
         <article
-          class="bg-[#F8F8F8] relative w-xs h-7/12 rounded-xl flex flex-col justify-center gap-3 px-4"
+          class="bg-white/50 relative w-xs h-7/12 rounded-xl flex flex-col justify-center gap-3 px-4"
         >
           <p class="">Total Inventory Value</p>
           <h3 class="text-3xl">18,450 <span class="text-gray-700">DH</span></h3>
@@ -67,7 +65,7 @@
 
       <!-- <p>==================================================================================================</p> -->
 
-      <section class="bg-[#C8D6BE] h-50 flex justify-around p-4 m-8 rounded-xl">
+      <section class="bg-[#C8D6BE] h-50 flex justify-around px-14 rounded-4xl mt-8 mb-5 m-4">
         <div class="flex flex-col gap-10 justify-start p-1">
           <select class="p-2 rounded-xl bg-gray-200 focus:outline-none" id="">
             <option value="all">all</option>
@@ -104,14 +102,12 @@
       </section>
       <!-- <p>==================================================================================================</p> -->
       <!-- recherche et filtres -->
-      <section
-        class="bg-gray-100 h-20 flex  gap-2 justify-between px-14"
-      >
-      <div class="h-20 flex flex-col gap-2 justify-center ">
-        <p class="text-4xl">Plant Inventory</p>
-        <p class="text-gray-700">A little green, a lot of possibility.</p>
-      </div>
-       <button class="w-40 h-15 bg-[#87C38F] rounded-xl hover:translate-1">
+      <section class="bg-gray-100 h-20 flex gap-2 justify-between px-14">
+        <div class="h-20 flex flex-col gap-2 justify-center">
+          <p class="text-4xl">Plant Inventory</p>
+          <p class="text-gray-700">A little green, a lot of possibility.</p>
+        </div>
+        <button class="w-40 h-15 bg-[#87C38F] rounded-xl hover:translate-1">
           <i class="fa-solid fa-plus"></i>Add New Plant
         </button>
       </section>
@@ -154,23 +150,36 @@
         </select>
       </section>
 
+      <!-- -->
       <!-- affichage des plantes -->
-      <section id="plants-container" class="" aria-live="polite">
-        <article class="h-50 w-20 flex flex-col ">
-          <img src="${p.image}" alt="Monstera" />
-          <div class="plant-info">
-            <h3>${p.name}</h3>
+      <section
+        id="plants-container"
+        class=" bg-[#C8D6BE]  grid grid-cols-4 gap-6 p-6 m-8 rounded-4xl"
+      >
+
+        <article class="bg-white/50 rounded-xl p-6">
+          <img
+            src="${p.image}"
+            alt="${p.name}"
+            class="w-full h-48 rounded-xl"
+          />
+
+          <div class="p-4">
+            <h3 class="text-lg font-bold">${p.name}</h3>
+
             <p>Catégorie : ${p.category}</p>
             <p>Exposition : ${p.exposition}</p>
-            <p>Quantité :${p.quantity}</p>
-            <p>Prix :${p.price}</p>
-            <span class="">En stock</span>
-            <div class="">
-              <button type="button">Modifier</button>
-              <button type="button">Supprimer</button>
+            <p>Quantité : ${p.quantity}</p>
+            <p>Prix : ${p.price}</p>
+
+            <span>En stock</span>
+
+            <div class="flex gap-2 mt-4">
+              <button>Modifier</button>
+              <button>Supprimer</button>
             </div>
           </div>
-        </article>
+        </article> 
       </section>
     </main>
   </body>
