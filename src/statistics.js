@@ -26,7 +26,6 @@ function handleTotalfinanncial(){
     TotalFinanncial.textContent=TotalFinannc;
 }
 
-
 function initStatistics(){
      handleTotalcategorys()
      handleTotalStock()
