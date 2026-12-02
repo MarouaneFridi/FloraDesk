@@ -7,7 +7,6 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
     />
-    <link rel="stylesheet" href="assest/style.css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
     <title>Document</title>
@@ -36,22 +35,31 @@
   </section>
 
   <section class="min-h-70 bg-[url('./assest/plante.webp')] bg-cover bg-center flex flex-col md:flex-row flex-wrap justify-evenly items-center gap-4 rounded-4xl mt-4 mx-4 p-4">
-    <article class="bg-white/50 relative w-full sm:w-xs min-h-36 rounded-xl flex flex-col justify-center gap-3 px-4">
-      <p>Total Plant References</p>
-      <h3 class="text-3xl">24 <span class="text-gray-700">plants</span></h3>
+    <article class="bg-white/50 relative w-full sm:w-xs min-h-36 rounded-xl flex flex-col justify-center items-center gap-3 px-4">
+      <p class="text-xl font-bold ">Total References</p>
+      <div class="flex gap-2">
+        <h3 id="Total-Plant-References" class="text-3xl"></h3>
+        <span class=" text-3xl text-gray-700">plants</span>
+      </div>
       <i class="fa-brands fa-square-pied-piper text-xl absolute top-3 right-3"></i>
     </article>
 
-    <article class="bg-white/50 relative w-full sm:w-xs min-h-36 rounded-xl flex flex-col justify-center gap-3 px-4">
-      <p>Total Stock</p>
-      <h3 class="text-3xl">250 <span class="text-gray-700">units</span></h3>
+    <article class="bg-white/50 relative w-full sm:w-xs min-h-36 rounded-xl flex flex-col justify-center items-center gap-3 px-4">
+      <p class="text-xl font-bold">Total Stock</p>
+      <div class="flex gap-2">
+      <h3 id="Total-Stock" class="text-3xl"></h3>
+      <span class="text-3xl text-gray-700">units</span>
+     </div>
       <i class="fa-solid fa-box-open text-xl absolute top-3 right-3"></i>
     </article>
 
-    <article class="bg-white/50 relative w-full sm:w-xs min-h-36 rounded-xl flex flex-col justify-center gap-3 px-4">
-      <p>Total Inventory Value</p>
-      <h3 class="text-3xl">18,450 <span class="text-gray-700">DH</span></h3>
-      <i class="fa-solid fa-credit-card text-xl absolute top-3 right-3"></i>
+    <article class="bg-white/50 relative w-full  sm:w-xs min-h-36 rounded-xl flex flex-col justify-center items-center gap-3 px-4">
+      <p class="text-xl font-bold ">Total finanncial</p>
+      <div class="flex gap-2">
+      <h3 id="Total-finanncial" class="text-3xl"></h3>
+      <span class=" text-3xl text-gray-700">DH</span>
+     </div>
+     <i class="fa-solid fa-credit-card text-xl absolute top-3 right-3"></i>
     </article>
   </section>
 
@@ -132,7 +140,7 @@
   <section id="plants-container" class="bg-[#C8D6BE] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 p-4 md:p-6 m-4 md:m-8 rounded-4xl">
 
     <article class="bg-white/50 rounded-xl p-4">
-      <img src="${p.image}" alt="${p.name}" class="w-full h-30 rounded-xl object-cover" />
+      <img src="" alt="" class="w-full h-30 rounded-xl object-cover" />
 
       <div class="flex flex-col items-center gap-2 ">
         <h3 class="text-lg font-bold">${p.name}</h3>
@@ -271,5 +279,10 @@
 </form>
 
 </main>
+<script src="src/api.js"></script>
+<script src="src/localStorage.js"></script>
+<script src="src/statistics.js"></script>
+<script src="src/ui.js"></script>
+<script src="src/main.js"></script>
   </body>
 </html>

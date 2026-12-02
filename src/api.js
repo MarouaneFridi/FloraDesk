@@ -3,7 +3,7 @@
     try{
         let response = await fetch(`data/plants.json`)
         let data = await response.json()
-        save("plants",data.plants)
+        saveToLS("plants",data.plants)
     }
     catch(error){
         console.log("the error is : "+error);   

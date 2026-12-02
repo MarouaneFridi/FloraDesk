@@ -1,7 +1,7 @@
-function save(key,value){
+function saveToLS(key,value){
    return localStorage.setItem(key,JSON.stringify(value))
 }
 
-function get(key){
+function getFromLS(key){
    return JSON.parse(localStorage.getItem(key))
 }
