@@ -87,18 +87,20 @@
         image: formData.imageUrl
     };
 
-    plants.push(plant)
+
+       plants.push(plant);
+     saveToLS("plants", plants);
     displayPlants(plants)
+   
     Swal.fire({
         icon: "success",
         title: "Success!",
         text: "Plant added successfully"
     });
-
+    
+      form.reset();
     form.style.display = 'none';
  })
-
-
 
  function CRUDInit(){
     displayPlants(plants)

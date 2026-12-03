@@ -1,4 +1,4 @@
-let plants = getFromLS("plants");
+let plants = getFromLS("plants")|| [];;
  console.log(plants);
  
 
