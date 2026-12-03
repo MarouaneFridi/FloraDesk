@@ -5,6 +5,6 @@ let plants = getFromLS("plants");
 function init(){
     fetchdata()
     initStatistics()
-    CRUDInit()
+    CRUDInit(plants)
 }
 init()
