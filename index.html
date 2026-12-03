@@ -22,8 +22,8 @@
       <img src="assest/logo.png" class="h-16 md:h-20" alt="logo" />
       <nav class="flex flex-wrap justify-center gap-2 sm:gap-5">
         <a class="hover:bg-[#87C38F] p-2 rounded-xl" href="#">Dashboard</a>
-        <a class="hover:bg-[#87C38F] p-2 rounded-xl" href="#">Meteo</a>
-        <a class="hover:bg-[#87C38F] p-2 rounded-xl" href="#"
+        <a class="hover:bg-[#87C38F] p-2 rounded-xl" href="#Wheater-Container">Meteo</a>
+        <a class="hover:bg-[#87C38F] p-2 rounded-xl" href="#plants-Invetor"
           >Plant Inventory</a
         >
       </nav>
@@ -89,7 +89,7 @@
       <!----------------------------- wheater container --------------------------------->
       <!--  -------------------------------------------------------------->
 
-      <section
+      <section id="Wheater-Container"
         class="bg-[#C8D6BE] min-h-50 flex flex-col sm:flex-row flex-wrap justify-around items-center gap-5 px-4 md:px-14 py-6 rounded-4xl mt-8 mb-5 mx-4"
       >
         <div class="flex flex-col gap-5 justify-start p-1">
@@ -130,7 +130,7 @@
       <!---------------------- section  searchs for plants ------------------------------------------------>
       <!--  ----------------------------------------------------------->
       <!--  ----------------------------------------------------------------->
-      <section
+      <section id="plants-Invetor"
         class="min-h-20 flex flex-col sm:flex-row gap-4 justify-between items-center px-4 md:px-14 py-4"
       >
         <div class="flex flex-col gap-2">
@@ -193,134 +193,6 @@
         <!-- -------------------------plants Container ---------------------->
         <!-- ----------------------------------- -->
       </section>
-
-      <!-- <form
-        id="plant-form"
-        class="bg-white p-6 overflow-auto md:overflow-scroll md:p-8 rounded-2xl shadow-md max-w-3xl mx-auto fixed right-3 top-3 bottom-3 hidden"
-      >
-        <h2 class="text-2xl font-bold mb-2">Add New Plant</h2>
-
-        <p class="text-gray-500 mb-6">
-          Add a new plant to your nursery inventory.
-        </p>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div class="flex flex-col gap-2">
-            <label>Plant Name</label>
-            <input
-              type="text"
-              id="plant-name"
-              name="name"
-              placeholder="ex:  Souci des Jardins"
-              class="border border-gray-300 rounded-xl p-3 focus:outline-none focus:border-[#87C38F]"
-            />
-          </div>
-
-          <div class="flex flex-col gap-2">
-            <label for="plant-category">Category</label>
-            <select
-              name="category"
-              id="plant-category"
-              class="border border-gray-300 rounded-xl p-3 focus:outline-none focus:border-[#87C38F]"
-            >
-              <option value="">Select category</option>
-              <option value="Aromatique">Aromatique</option>
-              <option value="Plante d'interieur">Plante d'intérieur</option>
-              <option value="Arbre fruitier">Arbre fruitier</option>
-              <option value="Succulente">Succulente</option>
-              <option value="Plante ornementale">Plante ornementale</option>
-            </select>
-          </div>
-
-          <div class="flex flex-col gap-2">
-            <label>scientific Name:</label>
-            <input
-              type="text"
-              id="plant-sientificName"
-              name="scientificName"
-              placeholder="ex:  Calendula officinalis"
-              class="border border-gray-300 rounded-xl p-3 focus:outline-none focus:border-[#87C38F]"
-            />
-          </div>
-          <div class="flex flex-col gap-2">
-            <label for="plant-price">Price (DH)</label>
-            <input
-              type="number"
-              name="price"
-              id="plant-price"
-              placeholder="0.00"
-              min="0"
-              step="0.01"
-              class="border border-gray-300 rounded-xl p-3 focus:outline-none focus:border-[#87C38F]"
-            />
-          </div >
-          <div class="flex flex-col gap-2">
-            <label>watering:</label>
-            <input
-              type="text"
-              id="watering-input"
-              name="watering"
-              placeholder="ex:  Calendula officinalis"
-              class="border border-gray-300 rounded-xl p-3 focus:outline-none focus:border-[#87C38F]"
-            />
-          </div>
-          <div class="flex flex-col gap-2">
-            <label>Quantity</label>
-            <input
-              type="number"
-              name="quantity"
-              id="plant-quantity"
-              placeholder="0"
-              min="0"
-              class="border border-gray-300 rounded-xl p-3 focus:outline-none focus:border-[#87C38F]"
-            />
-          </div>
-
-          <div class="flex flex-col gap-2">
-            <label>Exposure</label>
-            <select
-              id="plant-exposure"
-              name="exposure"
-              class="border border-gray-300 rounded-xl p-3 focus:outline-none focus:border-[#87C38F]"
-            >
-              <option>Select exposure</option>
-              <option>Full Sun</option>
-              <option>Partial Shade</option>
-              <option>Shade</option>
-            </select>
-          </div>
-
-          <div class="flex flex-col gap-2 sm:col-span-2">
-            <label>Image URL</label>
-            <input
-              id="plant-image"
-              type="url"
-              name="imagUrl"
-              placeholder="https://..."
-              class="border border-gray-300 rounded-xl p-3 focus:outline-none focus:border-[#87C38F]"
-            />
-          </div>
-        </div>
-
-        <div class="flex flex-col sm:flex-row justify-evenly mt-6">
-          <button
-            id="btn-cancel-form"
-            type="reset"
-            class="px-6 py-3 rounded-xl border border-gray-300 hover:bg-gray-100"
-          >
-            Cancel
-          </button>
-
-          <button
-            id="btn-add-plant"
-            type="submit"
-            class="px-6 py-3 rounded-xl bg-[#87C38F] hover:bg-[#76B57F] font-medium"
-          >
-            <i class="fa-solid fa-plus mr-2"></i>
-            Add Plant
-          </button>
-        </div>
-      </form> -->
 
       <form
         id="plant-form"
@@ -475,8 +347,8 @@
     <script src="src/localStorage.js"></script>
     <script src="src/statistics.js"></script>
     <script src="src/ui.js"></script>
-    <script src="src/CrudPlants.js"></script>
     <script src="src/Regex.js"></script>
+    <script src="src/CrudPlants.js"></script>
     <script src="src/main.js"></script>
   </body>
 </html>

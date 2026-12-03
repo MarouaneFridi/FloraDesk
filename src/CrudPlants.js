@@ -1,19 +1,19 @@
- let plantsContainer=document.getElementById('plants-container')
+let plantsContainer = document.getElementById('plants-container')
 
- function displayPlants(plants){
-       if (!plants.length) {
-          Swal.fire({
-                title: `sorry there is no planst disponible in this moment`,
-                text: 'Do you want to continue',
-                icon: 'error',
-                confirmButtonText: 'Cool'
+function displayPlants(plants) {
+  if (plants.length == null) {
+    Swal.fire({
+      title: `sorry there is no planst disponible in this moment`,
+      text: 'Do you want to continue',
+      icon: 'error',
+      confirmButtonText: 'Cool'
 
-            })  
-        }
-    plantsContainer.innerHTML="";
-    let cards="";
-    for(let plant of plants){
-        cards+=` <article class="bg-white/50 rounded-xl p-4 relative">
+    })
+  }
+  plantsContainer.innerHTML = "";
+  let cards = "";
+  for (let plant of plants) {
+    cards += ` <article class="bg-white/50 rounded-xl p-4 relative">
       <img src="${plant.image}" alt="" class="w-full h-60 rounded-xl object-cover" />
        ${plant.quantity <= 5 ? `
     <span class="bg-red-500 text-white text-xs px-3 py-1 rounded-full absolute top-6 right-6">
@@ -30,82 +30,115 @@
         <span>En stock: ${plant.quantity} </span>
 
         <div class="flex flex-wrap gap-2 mt-4">
-          <button id="Modifier-Plant"  class="bg-yellow-500 border-2 border-gray-300 p-3 rounded-4xl hover:translate-1">Modifier</button>
-          <button id="Delete-plant" class="bg-red-400 border-2 border-gray-300 p-3 rounded-4xl hover:translate-1">Supprimer</button>
+          <button id="Modifier-Plant" data-id=${plant.id} class="bg-yellow-500 border-2 border-gray-300 p-3 rounded-4xl hover:translate-1">Modifier</button>
+          <button id="Delete-plant" data-id=${plant.id} class="bg-red-400 border-2 border-gray-300 p-3 rounded-4xl hover:translate-1">Supprimer</button>
         </div>
       </div>
     </article>
 
         `
-    }
-    plantsContainer.innerHTML=cards;
- }
+  }
+  plantsContainer.innerHTML = cards;
+}
 
-
- form.addEventListener('submit',(event)=>{
+function handleCreatPlant() {
+  form.addEventListener('submit', (event) => {
     event.preventDefault()
-    
 
-     
     const inputData = new FormData(form);
     const formData = Object.fromEntries(inputData.entries())
+    
+    if (Object.values(formData).some((value) => value.trim() == "")) {
+      Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: "please put ur correct informations !",
+      });
+      return;
+    }
 
-        if (Object.values(formData).some((value) => value.trim() == "")) {
-            Swal.fire({
-                icon: "error",
-                title: "Oops...",
-                text: "please put ur correct informations !",
-            });
-            return;
-          }
+    let validation = validatePlant(
+      formData.name,
+      formData.scientificName,
+      formData.category,
+      formData.quantity,
+      formData.watering,
+      formData.exposure,
+      formData.price
+    )
 
-    let validation=validatePlant(
-        formData.name,
-        formData.scientificName,
-        formData.category,
-        formData.quantity,
-        formData.watering,
-        formData.exposure,
-        formData.price
-      )
-
-        if(validation){
-        Swal.fire({
-          icon: "error",
-          title: "Oops...",
-          text: "please put ur correct informations !",
-        });
-        return;
-      }
+    if (validation) {
+      Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: "please put ur correct informations !",
+      });
+      return;
+    }
 
 
-    const plant = {
-        id: Date.now(),
-        name: formData.name,
-        scientificName: formData.scientificName,
-        category: formData.category,
-        exposition: formData.exposure,
-        watering: formData.watering,
-        quantity: +formData.quantity,
-        price: +formData.price,
-        image: formData.imageUrl
+    const plan = {
+      id: Date.now(),
+      name: formData.name,
+      scientificName: formData.scientificName,
+      category: formData.category,
+      exposition: formData.exposure,
+      watering: formData.watering,
+      quantity: +formData.quantity,
+      price: +formData.price,
+      image: formData.imageUrl
     };
 
 
-      plants.push(plant);
-     saveToLS("plants", plants);
+    plants.unshift(plan);
+
+
+    console.log(plants);
+    
+    saveToLS(plants);
+  
     displayPlants(plants)
-   
+
     Swal.fire({
-        icon: "success",
-        title: "Success!",
-        text: "Plant added successfully"
+      icon: "success",
+      title: "Success!",
+      text: "Plant added successfully"
     });
 
     form.reset();
     form.style.display = 'none';
- })
+  })
 
- function CRUDInit(){
+}
+
+function handleDeletePlant() {
+
+  plantsContainer.addEventListener('click', (event) => {
+
+    const btnDEletePlant = event.target.closest('#Delete-plant')
+    if (!btnDEletePlant) return;
+    let plantID = btnDEletePlant.dataset.id;
+
+    console.log(plantID);
+
+    const isConfirmed = confirm("Are you sure you want to delete this plant?")
+
+    if (isConfirmed) {
+      plants = plants.filter((plant) => { return plant.id != plantID })
+    saveToLS(plants);
     displayPlants(plants)
- }
+
+    }
+
+
+    console.log(plants);
+
+  })
+}
+
+
+function CRUDInit() {
+  displayPlants(plants)
+  handleCreatPlant()
+  handleDeletePlant()
+}
