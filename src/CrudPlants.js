@@ -41,8 +41,49 @@
     plantsContainer.innerHTML=cards;
  }
 
- form.addEventListener('click',()=>{
+
+ form.addEventListener('submit',(event)=>{
+    event.preventDefault()
     
+
+     
+    const inputData = new FormData(form);
+    const formData = Object.fromEntries(inputData.entries())
+
+        if (Object.values(formData).some((value) => value.trim() == "")) {
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "please put ur correct informations !",
+            });
+            return;
+          }
+          console.log(formData);
+    if(validatePlant(formData.name, formData.scientificName, formData.category, formData.price, formData.quantity, formData.watering, formData.exposure, formData.imageUrl)){
+        Swal.fire({
+          icon: "error",
+          title: "Oops...",
+          text: "please put ur correct informations !",
+        });
+        return;
+      }
+
+
+      
+      let plant={
+      id:Date.now(),
+      name: formData.name,
+      scientificName: formData.scientificName,
+      category:formData.category ,
+      exposition: formData.exposure,
+      watering: formData.watering,
+      quantity: +formData.quantity,
+      price: +formData.price,
+      image: formData.imagUrl
+    }
+
+        form.style.display = 'none';
+       
  })
 
 
