@@ -1,12 +1,21 @@
 
- async function fetchdata(){
-    try{
+async function fetchdata() {
+    try {
         let response = await fetch(`data/plants.json`)
+        if (!response.ok) {
+          Swal.fire({
+                title: `${response.statusText}`,
+                text: 'Do you want to continue',
+                icon: 'error',
+                confirmButtonText: 'Cool'
+
+            })  
+        }
         let data = await response.json()
-        saveToLS("plants",data.plants)
+        saveToLS("plants", data.plants)
     }
-    catch(error){
-        console.log("the error is : "+error);   
-    }  
+    catch (error) {
+        console.log("the error is : " + error);
+    }
 }
 

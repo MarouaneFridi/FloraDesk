@@ -1,6 +1,5 @@
  let plantsContainer=document.getElementById('plants-container')
 
-
  function displayPlants(){
     plantsContainer.innerHTML="";
     let cards="";
@@ -28,9 +27,9 @@
     plantsContainer.innerHTML=cards;
  }
 
-
-
-
+ form.addEventListener('click',()=>{
+    
+ })
 
 
 
