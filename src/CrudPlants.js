@@ -59,13 +59,17 @@
             return;
           }
 
-    if(!validatePlant(
+    let validation=validatePlant(
         formData.name,
         formData.scientificName,
         formData.category,
         formData.quantity,
         formData.watering,
-        formData.exposition)){
+        formData.exposure,
+        formData.price
+      )
+
+        if(validation){
         Swal.fire({
           icon: "error",
           title: "Oops...",
@@ -80,7 +84,7 @@
         name: formData.name,
         scientificName: formData.scientificName,
         category: formData.category,
-        exposition: formData.exposition,
+        exposition: formData.exposure,
         watering: formData.watering,
         quantity: +formData.quantity,
         price: +formData.price,
@@ -88,7 +92,7 @@
     };
 
 
-       plants.push(plant);
+      plants.push(plant);
      saveToLS("plants", plants);
     displayPlants(plants)
    
@@ -97,8 +101,8 @@
         title: "Success!",
         text: "Plant added successfully"
     });
-    
-      form.reset();
+
+    form.reset();
     form.style.display = 'none';
  })
 
