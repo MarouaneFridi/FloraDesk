@@ -58,8 +58,14 @@
             });
             return;
           }
-          console.log(formData);
-    if(validatePlant(formData.name, formData.scientificName, formData.category, formData.price, formData.quantity, formData.watering, formData.exposure, formData.imageUrl)){
+
+    if(!validatePlant(
+        formData.name,
+        formData.scientificName,
+        formData.category,
+        formData.quantity,
+        formData.watering,
+        formData.exposition)){
         Swal.fire({
           icon: "error",
           title: "Oops...",
@@ -69,21 +75,27 @@
       }
 
 
-      
-      let plant={
-      id:Date.now(),
-      name: formData.name,
-      scientificName: formData.scientificName,
-      category:formData.category ,
-      exposition: formData.exposure,
-      watering: formData.watering,
-      quantity: +formData.quantity,
-      price: +formData.price,
-      image: formData.imagUrl
-    }
+    const plant = {
+        id: Date.now(),
+        name: formData.name,
+        scientificName: formData.scientificName,
+        category: formData.category,
+        exposition: formData.exposition,
+        watering: formData.watering,
+        quantity: +formData.quantity,
+        price: +formData.price,
+        image: formData.imageUrl
+    };
 
-        form.style.display = 'none';
-       
+    plants.push(plant)
+    displayPlants(plants)
+    Swal.fire({
+        icon: "success",
+        title: "Success!",
+        text: "Plant added successfully"
+    });
+
+    form.style.display = 'none';
  })
 
 
