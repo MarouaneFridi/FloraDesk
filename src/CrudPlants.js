@@ -177,7 +177,7 @@ function handlevalidationModifier(ModifierPlant) {
         event.preventDefault(); 
     const data = new FormData(form);
     const formData = Object.fromEntries(data.entries())
-  
+    
 
  for (let key of Object.keys(formData)) {
       if (key in ModifierPlant) {
