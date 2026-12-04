@@ -298,7 +298,7 @@
             <label for="plant-exposure">Exposure</label>
             <select
               id="plant-exposure"
-              name="exposure"
+              name="exposition"
               class="border border-gray-300 rounded-xl p-3 focus:outline-none focus:border-[#87C38F]"
             >
               <option value="">Select exposure</option>
@@ -315,7 +315,7 @@
             <input
               id="plant-image"
               type="url"
-              name="imageUrl"
+              name="image"
               placeholder="https://..."
               class="border border-gray-300 rounded-xl p-3 focus:outline-none focus:border-[#87C38F]"
             />
@@ -323,7 +323,7 @@
         </div>
 
         <!-- Buttons -->
-        <div class="flex flex-col sm:flex-row justify-evenly gap-3 mt-6">
+        <div id="btn-form-container" class="flex flex-col sm:flex-row justify-evenly gap-3 mt-6">
           <button
             id="btn-cancel-form"
             type="reset"
@@ -333,8 +333,14 @@
           </button>
 
           <button
+            id="btn-add-Modification"
+            class="px-6 py-3 rounded-xl bg-[#87C38F] hover:bg-[#76B57F] font-medium hidden"
+          >
+            <i class="fa-solid fa-plus mr-2"></i>
+            Add Modification
+          </button>
+          <button
             id="btn-add-plant"
-            type="submit"
             class="px-6 py-3 rounded-xl bg-[#87C38F] hover:bg-[#76B57F] font-medium"
           >
             <i class="fa-solid fa-plus mr-2"></i>

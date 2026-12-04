@@ -1,5 +1,5 @@
 let plants = getFromLS();
- console.log(plants);
+//  console.log(plants);
  
 
 function init(){

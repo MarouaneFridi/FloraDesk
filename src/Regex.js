@@ -1,13 +1,13 @@
 
 
 function validatePlant(name, scientificName, category, quantity, watering, exposition, price) {
-const nameRegex = /^(?=.{1,31}$)[A-Z][a-z]+ [A-Z][a-z]+$/;
+const nameRegex = /^(?=.{1,31}$)[A-ZÀ-ÖØ-Þ][a-zA-ZÀ-ÖØ-öø-ÿ]* [A-ZÀ-ÖØ-Þ][a-zA-ZÀ-ÖØ-öø-ÿ]*$/;
 const scientificRegex = /^[A-Za-zÀ-ÿ\s'-]{2,50}$/;
 const quantityRegex = /^\d+$/;
 const priceRegex = /^\d+(\.\d{1,2})?$/;
 
     if (!nameRegex.test(name)) {
-        return "Plant name must contain 2 to 30 characters";
+        return "Plant name must contain 2 words and grand first letters characters";
     }
 
     if (!scientificRegex.test(scientificName)) {

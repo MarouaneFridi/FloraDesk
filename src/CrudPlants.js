@@ -1,5 +1,6 @@
 let plantsContainer = document.getElementById('plants-container')
-
+const btnAddplants = document.querySelector('#btn-add-plant')
+const btnAddModification = document.querySelector('#btn-add-Modification')
 function displayPlants(plants) {
   if (plants.length == null) {
     Swal.fire({
@@ -47,12 +48,12 @@ function handleCreatPlant() {
 
     const inputData = new FormData(form);
     const formData = Object.fromEntries(inputData.entries())
-    
+
     if (Object.values(formData).some((value) => value.trim() == "")) {
       Swal.fire({
         icon: "error",
         title: "Oops...",
-        text: "please put ur correct informations !",
+        text: "please put your informations !",
       });
       return;
     }
@@ -63,7 +64,7 @@ function handleCreatPlant() {
       formData.category,
       formData.quantity,
       formData.watering,
-      formData.exposure,
+      formData.exposition,
       formData.price
     )
 
@@ -71,7 +72,7 @@ function handleCreatPlant() {
       Swal.fire({
         icon: "error",
         title: "Oops...",
-        text: "please put ur correct informations !",
+        text: `${validation} !`,
       });
       return;
     }
@@ -82,11 +83,11 @@ function handleCreatPlant() {
       name: formData.name,
       scientificName: formData.scientificName,
       category: formData.category,
-      exposition: formData.exposure,
+      exposition: formData.exposition,
       watering: formData.watering,
       quantity: +formData.quantity,
       price: +formData.price,
-      image: formData.imageUrl
+      image: formData.image
     };
 
 
@@ -94,9 +95,9 @@ function handleCreatPlant() {
 
 
     console.log(plants);
-    
+
     saveToLS(plants);
-  
+
     displayPlants(plants)
 
     Swal.fire({
@@ -117,16 +118,22 @@ function handleDeletePlant() {
 
     const btnDEletePlant = event.target.closest('#Delete-plant')
     if (!btnDEletePlant) return;
-    let plantID = btnDEletePlant.dataset.id;
 
-    console.log(plantID);
+    let DeleteID = btnDEletePlant.dataset.id;
+
+    console.log(DeleteID);
 
     const isConfirmed = confirm("Are you sure you want to delete this plant?")
 
     if (isConfirmed) {
-      plants = plants.filter((plant) => { return plant.id != plantID })
-    saveToLS(plants);
-    displayPlants(plants)
+      plants = plants.filter((plant) => { return plant.id != DeleteID })
+      saveToLS(plants);
+      Swal.fire({
+        icon: "success",
+        title: "Success!",
+        text: "Plant Deleted successfully"
+      });
+      displayPlants(plants)
 
     }
 
@@ -135,10 +142,74 @@ function handleDeletePlant() {
 
   })
 }
+form.addEventListener('submit', (event) => {
+  event.preventDefault()
+})
+
+function handleModifierPlant() {
+
+  plantsContainer.addEventListener('click', (event) => {
+
+    const btnModifierPlant = event.target.closest('#Modifier-Plant')
+    if (!btnModifierPlant) return;
+    form.style.display = 'block'
+
+    let ModifierID = btnModifierPlant.dataset.id;
+    console.log(ModifierID);
+    
+    let ModifierPlant = plants.find((plant) => plant.id == ModifierID)
+
+   
+    let inputs = [...form.querySelectorAll(['input', 'select'])];
+
+    for (let i of inputs) {
+      i.value = ModifierPlant[i.name]
+    }
+    handlevalidationModifier(ModifierPlant)
+  })
+}
+
+
+function handlevalidationModifier(ModifierPlant) {
+  btnAddplants.style.display = 'none'
+  btnAddModification.style.display = 'block'
+  btnAddModification.addEventListener('click', (event) => {
+        event.preventDefault(); 
+    const data = new FormData(form);
+    const formData = Object.fromEntries(data.entries())
+  
+
+ for (let key of Object.keys(formData)) {
+      if (key in ModifierPlant) {
+          ModifierPlant[key] = formData[key];
+      }
+    }
+
+
+    saveToLS(plants);
+    displayPlants(plants);
+    ModifierPlant=0;
+    Swal.fire({
+      icon: "success",
+      title: "Success!",
+      text: "Plant updated successfully"
+    });
+
+    form.reset();
+    
+    form.style.display = 'none';
+
+  });
+
+}
+
+
+
 
 
 function CRUDInit() {
   displayPlants(plants)
   handleCreatPlant()
   handleDeletePlant()
+  handleModifierPlant()
 }
