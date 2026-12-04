@@ -1,7 +1,9 @@
-function saveToLS(key,value){
+let key ="plants"
+
+function saveToLS(value){
    return localStorage.setItem(key,JSON.stringify(value))
 }
 
-function getFromLS(key){
-   return JSON.parse(localStorage.getItem(key))
+function getFromLS(){
+   return JSON.parse(localStorage.getItem(key))||[]
 }
