@@ -1,5 +1,6 @@
 
 const sortPlants = document.querySelector('#sort-plants')
+
 function sort(searchedfor){
 sortPlants.addEventListener('change',(event)=>{
      let sortType=event.target.value;
@@ -15,7 +16,7 @@ if(filterCategory.value=="all")searchedfor=plants;
         if(sortType=="name"){
             return a.name.localeCompare(b.name);
         }
-        return b[sortType] - a[sortType];
+        return a[sortType] - b[sortType];
     })
     
     displayPlants(searchedfor)

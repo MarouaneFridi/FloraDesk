@@ -11,13 +11,12 @@ searchesContainer.addEventListener('input',(event)=>{
 
 function handelSearchAndFilter(search = "",category=""){
     
-
 let searchedfor = plants.filter((plant)=>{
     return plant.name.includes(search) && (
         category === 'all' ? true : plant.category.includes(category)
     )
 })
-  sort(searchedfor)
- displayPlants(searchedfor);    
-//  sort(searchedfor)
+ sort(searchedfor)
+ displayPlants(searchedfor);  
+    
 }
