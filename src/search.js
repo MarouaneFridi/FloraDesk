@@ -4,20 +4,20 @@ const searchInput=document.querySelector('#search-plant')
 const filterCategory=document.querySelector('#filter-category')
 
 searchesContainer.addEventListener('input',(event)=>{
-    let search=event.target.value;
-    let type=event.target.dataset.name;
-    if(event.target!=searchInput && event.target!=filterCategory)return;
-    console.log(search);
-    console.log(type);
-    if(search=="all"){
-        displayPlants(plants)
-        return;
-    }
-    handelSearchAndFilter(search, type)
+    let search = searchInput.value
+    let category = filterCategory.value;
+    handelSearchAndFilter(search,category)
 })
 
-function handelSearchAndFilter(search, type){
+function handelSearchAndFilter(search = "",category=""){
+    
 
- let searchedfor=plants.filter((plant)=>plant[type].includes(search))
- displayPlants(searchedfor)
+let searchedfor = plants.filter((plant)=>{
+    return plant.name.includes(search) && (
+        category === 'all' ? true : plant.category.includes(category)
+    )
+})
+  sort(searchedfor)
+ displayPlants(searchedfor);    
+//  sort(searchedfor)
 }
