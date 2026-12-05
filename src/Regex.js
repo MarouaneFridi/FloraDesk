@@ -24,13 +24,6 @@ const priceRegex = /^\d+(\.\d{1,2})?$/;
         return "Quantity must be a whole number";
     }
 
-    if (!["Faible", "Modéré", "Fréquent"].includes(watering)) {
-        return "Please select a valid watering level";
-    }
-
-    if (!["Plein soleil", "Mi-ombre", "Ombre", "Lumière indirecte"].includes(exposition)) {
-        return "Please select a valid exposure";
-    }
  return null;
 }
 

@@ -1,4 +1,5 @@
 let plantsContainer = document.getElementById('plants-container')
+let inputs = [...form.querySelectorAll(['input[name]', 'select'])];
 const btnAddplants = document.querySelector('#btn-add-plant')
 const btnAddModification = document.querySelector('#btn-add-Modification')
 function displayPlants(plants) {
@@ -39,7 +40,7 @@ function displayPlants(plants) {
 
         `
   }
-  plantsContainer.innerHTML = cards;
+ return plantsContainer.innerHTML = cards;
 }
 
 function handleCreatPlant() {
@@ -48,6 +49,9 @@ function handleCreatPlant() {
 
     const inputData = new FormData(form);
     const formData = Object.fromEntries(inputData.entries())
+    console.log(formData);
+   
+    
 
     if (Object.values(formData).some((value) => value.trim() == "")) {
       Swal.fire({
@@ -92,12 +96,7 @@ function handleCreatPlant() {
 
 
     plants.unshift(plan);
-
-
-    console.log(plants);
-
     saveToLS(plants);
-
     displayPlants(plants)
 
     Swal.fire({
@@ -123,28 +122,36 @@ function handleDeletePlant() {
 
     console.log(DeleteID);
 
-    const isConfirmed = confirm("Are you sure you want to delete this plant?")
-
-    if (isConfirmed) {
-      plants = plants.filter((plant) => { return plant.id != DeleteID })
-      saveToLS(plants);
-      Swal.fire({
-        icon: "success",
-        title: "Success!",
-        text: "Plant Deleted successfully"
-      });
-      displayPlants(plants)
-
-    }
-
-
-    console.log(plants);
+   Swal.fire({
+  title: "Are you sure?",
+  text: "You won't be able to revert this!",
+  icon: "warning",
+  showCancelButton: true,
+  confirmButtonColor: "#3085d6",
+  cancelButtonColor: "#d33",
+  confirmButtonText: "Yes, delete it!"
+}).then((result) => {
+  if (result.isConfirmed) {
+  plants = plants.filter((plant) => { return plant.id != DeleteID })
+  Swal.fire({
+    title: "Deleted!",
+    text: "Your file has been deleted.",
+    icon: "success"
+  });
+  saveToLS(plants);
+  displayPlants(plants)
+}
+});
 
   })
 }
-form.addEventListener('submit', (event) => {
-  event.preventDefault()
-})
+
+function read(element,booleen) {
+   element.readOnly=booleen
+  
+}
+
+
 
 function handleModifierPlant() {
 
@@ -159,25 +166,25 @@ function handleModifierPlant() {
     
     let ModifierPlant = plants.find((plant) => plant.id == ModifierID)
 
-   
-    let inputs = [...form.querySelectorAll(['input', 'select'])];
-
     for (let i of inputs) {
       i.value = ModifierPlant[i.name]
     }
+    
     handlevalidationModifier(ModifierPlant)
   })
 }
 
 
 function handlevalidationModifier(ModifierPlant) {
+
   btnAddplants.style.display = 'none'
   btnAddModification.style.display = 'block'
+  
   btnAddModification.addEventListener('click', (event) => {
         event.preventDefault(); 
     const data = new FormData(form);
     const formData = Object.fromEntries(data.entries())
-  
+    
 
  for (let key of Object.keys(formData)) {
       if (key in ModifierPlant) {

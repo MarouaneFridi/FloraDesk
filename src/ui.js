@@ -1,3 +1,4 @@
+
 let btnDisplayForm = document.querySelector('#btn-ajouter-plant')
 let btnCancelForm = document.querySelector('#btn-cancel-form')
 let form = document.getElementById('plant-form')
