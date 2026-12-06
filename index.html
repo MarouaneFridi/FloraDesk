@@ -93,13 +93,10 @@
         class="bg-[#C8D6BE] min-h-50 flex flex-col sm:flex-row flex-wrap justify-around items-center gap-5 px-4 md:px-14 py-6 rounded-4xl mt-8 mb-5 mx-4"
       >
         <div class="flex flex-col gap-5 justify-start p-1">
-          <select class="p-2 rounded-xl bg-gray-200 focus:outline-none">
-            <option value="all">all</option>
-            <option value="all">bnimzlal</option>
-          </select>
-
-          <div class="border-4 border-gray-300 p-4 rounded-xl">
-            <strong class="text-4xl">24</strong>
+          <input id="search-city" type="search" class="p-2 rounded-xl bg-gray-200 focus:outline-none" placeholder="put a City ">
+          <div class="border-4 border-gray-300 p-4 rounded-xl flex justify-center items-center gap-2">
+            <strong id="city-name" class="text-3xl">city</strong>
+            <strong id="wheater-dogree" class="text-4xl"></strong>
             <i class="fa-solid fa-temperature-high text-xl"></i>
           </div>
         </div>
@@ -360,6 +357,7 @@
       </form>
     </main>
     <script src="src/api.js"></script>
+    <script src="src/weather.js"></script>
     <script src="src/localStorage.js"></script>
     <script src="src/statistics.js"></script>
     <script src="src/ui.js"></script>
