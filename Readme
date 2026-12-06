@@ -1,10 +1,26 @@
-Technologies Used
 
-HTML5: Used to structure the application and organize content into semantic sections.
+# Technologies Used
 
-Tailwind CSS: Used to style the interface, create layouts, and make the page responsive across different screen sizes.
+**HTML5:** Used to structure the application and organize content into semantic sections.
 
-Font Awesome: Used to add icons for navigation, notifications, plants, and weather information.
+**Tailwind CSS:** Used to style the interface, create layouts, and make the page responsive across different screen sizes.
 
-Git & GitHub: Used for version control, managing branches, and tracking project changes.
+**Font Awesome:** Used to add icons for navigation, notifications, plants, and weather information.
 
+**JavaScript (ES6+):** Used to add dynamic functionality and interactivity to the application, including DOM manipulation, event handling, plant management (CRUD operations), search, filtering, sorting, form validation, and data management.
+
+**Fetch API:** Used to retrieve weather data and city information from external APIs.
+
+**Async/Await:** Used to handle asynchronous operations when fetching data from APIs.
+
+**Local Storage:** Used to save plant data locally and maintain changes between page reloads.
+
+**Regular Expressions (Regex):** Used to validate user inputs, such as plant names and other form fields.
+
+**JSON:** Used to store and manage the initial plant data.
+
+**Open-Meteo API:** Used to retrieve weather information based on the selected city.
+
+**SweetAlert2:** Used to display interactive alerts, confirmation messages, and success or error notifications.
+
+**Git & GitHub:** Used for version control, managing branches, and tracking project changes.
