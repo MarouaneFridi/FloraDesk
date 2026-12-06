@@ -1,7 +1,9 @@
 
 const searchCity = document.querySelector('#search-city');
 const cityName = document.querySelector('#city-name')
-
+const wheaterTemperature =document.querySelector('#wheater-temperature')
+const windSpeed=document.querySelector('#wind-speed')
+const perciption=document.querySelector('#perciption')
 
 
 async function fetchCitysData(city = '') {
@@ -14,9 +16,9 @@ async function fetchCitysData(city = '') {
             return;
         }
 
-        cityName.textContent = data.results[0].name
+        cityName.textContent = data.results[0].name+" :"
         console.log(data);
-    
+     
 
     } catch (error) {
         console.log("the error is : " + error);
@@ -33,5 +35,4 @@ searchCity.addEventListener('change', () => {
     fetchCitysData(searchCity.value)
 
 })
-
 
