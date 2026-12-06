@@ -1,4 +1,3 @@
-
 async function fetchdata() {
     try {
         let response = await fetch(`data/plants.json`)
@@ -20,4 +19,7 @@ async function fetchdata() {
         console.log("the error is : " + error);
     }
 }
+
+
+
 
