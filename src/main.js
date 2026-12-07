@@ -1,8 +1,9 @@
 let plants = getFromLS();
 //  console.log(plants);
- 
 
-function init(){
+
+
+function init() {
     fetchdata()
     initStatistics()
     CRUDInit(plants)

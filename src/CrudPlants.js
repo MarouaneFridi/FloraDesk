@@ -40,7 +40,7 @@ function displayPlants(plants) {
 
         `
   }
- return plantsContainer.innerHTML = cards;
+  return plantsContainer.innerHTML = cards;
 }
 
 function handleCreatPlant() {
@@ -50,8 +50,8 @@ function handleCreatPlant() {
     const inputData = new FormData(form);
     const formData = Object.fromEntries(inputData.entries())
     console.log(formData);
-   
-    
+
+
 
     if (Object.values(formData).some((value) => value.trim() == "")) {
       Swal.fire({
@@ -122,33 +122,33 @@ function handleDeletePlant() {
 
     console.log(DeleteID);
 
-   Swal.fire({
-  title: "Are you sure?",
-  text: "You won't be able to revert this!",
-  icon: "warning",
-  showCancelButton: true,
-  confirmButtonColor: "#3085d6",
-  cancelButtonColor: "#d33",
-  confirmButtonText: "Yes, delete it!"
-}).then((result) => {
-  if (result.isConfirmed) {
-  plants = plants.filter((plant) => { return plant.id != DeleteID })
-  Swal.fire({
-    title: "Deleted!",
-    text: "Your file has been deleted.",
-    icon: "success"
-  });
-  saveToLS(plants);
-  displayPlants(plants)
-}
-});
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, delete it!"
+    }).then((result) => {
+      if (result.isConfirmed) {
+        plants = plants.filter((plant) => { return plant.id != DeleteID })
+        Swal.fire({
+          title: "Deleted!",
+          text: "Your file has been deleted.",
+          icon: "success"
+        });
+        saveToLS(plants);
+        displayPlants(plants)
+      }
+    });
 
   })
 }
 
-function read(element,booleen) {
-   element.readOnly=booleen
-  
+function read(element, booleen) {
+  element.readOnly = booleen
+
 }
 
 
@@ -163,13 +163,13 @@ function handleModifierPlant() {
 
     let ModifierID = btnModifierPlant.dataset.id;
     console.log(ModifierID);
-    
+
     let ModifierPlant = plants.find((plant) => plant.id == ModifierID)
 
     for (let i of inputs) {
       i.value = ModifierPlant[i.name]
     }
-    
+
     handlevalidationModifier(ModifierPlant)
   })
 }
@@ -179,23 +179,23 @@ function handlevalidationModifier(ModifierPlant) {
 
   btnAddplants.style.display = 'none'
   btnAddModification.style.display = 'block'
-  
+
   btnAddModification.addEventListener('click', (event) => {
-        event.preventDefault(); 
+    event.preventDefault();
     const data = new FormData(form);
     const formData = Object.fromEntries(data.entries())
-    
 
- for (let key of Object.keys(formData)) {
+
+    for (let key of Object.keys(formData)) {
       if (key in ModifierPlant) {
-          ModifierPlant[key] = formData[key];
+        ModifierPlant[key] = formData[key];
       }
     }
 
 
     saveToLS(plants);
     displayPlants(plants);
-    ModifierPlant=0;
+    ModifierPlant = 0;
     Swal.fire({
       icon: "success",
       title: "Success!",
@@ -203,7 +203,7 @@ function handlevalidationModifier(ModifierPlant) {
     });
 
     form.reset();
-    
+
     form.style.display = 'none';
 
   });

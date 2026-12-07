@@ -1,10 +1,10 @@
 
 
 function validatePlant(name, scientificName, category, quantity, watering, exposition, price) {
-const nameRegex = /^(?=.{1,31}$)[A-ZÀ-ÖØ-Þ][a-zA-ZÀ-ÖØ-öø-ÿ]* [A-ZÀ-ÖØ-Þ][a-zA-ZÀ-ÖØ-öø-ÿ]*$/;
-const scientificRegex = /^[A-Za-zÀ-ÿ\s'-]{2,50}$/;
-const quantityRegex = /^\d+$/;
-const priceRegex = /^\d+(\.\d{1,2})?$/;
+    const nameRegex = /^(?=.{1,31}$)[A-ZÀ-ÖØ-Þ][a-zA-ZÀ-ÖØ-öø-ÿ]* [A-ZÀ-ÖØ-Þ][a-zA-ZÀ-ÖØ-öø-ÿ]*$/;
+    const scientificRegex = /^[A-Za-zÀ-ÿ\s'-]{2,50}$/;
+    const quantityRegex = /^\d+$/;
+    const priceRegex = /^\d+(\.\d{1,2})?$/;
 
     if (!nameRegex.test(name)) {
         return "Plant name must contain 2 words and grand first letters characters";
@@ -18,12 +18,12 @@ const priceRegex = /^\d+(\.\d{1,2})?$/;
         return "Please select a category";
     }
 
-    if(!priceRegex.test(price))
+    if (!priceRegex.test(price))
 
-    if (!quantityRegex.test(quantity)) {
-        return "Quantity must be a whole number";
-    }
+        if (!quantityRegex.test(quantity)) {
+            return "Quantity must be a whole number";
+        }
 
- return null;
+    return null;
 }
 

@@ -55,7 +55,7 @@ function displayWheater(data) {
     wheaterTemperature.textContent = data.current.temperature_2m;
     windSpeed.textContent = data.current.wind_speed_10m
     perciption.textContent = data.daily.precipitation_sum[0];
-   
+
 
     if (rain > 0) {
         plantAdvice.textContent = "Rain is expected. Reduce watering and let your plants benefit from natural rainfall.";
@@ -63,7 +63,7 @@ function displayWheater(data) {
     if (wind >= 30) {
         plantAdvice.textContent = "Strong winds detected! Protect your plants and move delicate pots to a sheltered place.";
     }
-    
+
     plantAdvice.textContent = "Weather conditions look suitable. Check soil moisture and water your plants if needed.";
 
 

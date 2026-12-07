@@ -5,15 +5,15 @@ let form = document.getElementById('plant-form')
 
 
 
-btnDisplayForm.addEventListener('click',()=>{
-    form.style.display='block';
-    btnAddplants.style.display='block'
-    btnAddModification.style.display='none'
+btnDisplayForm.addEventListener('click', () => {
+    form.style.display = 'block';
+    btnAddplants.style.display = 'block'
+    btnAddModification.style.display = 'none'
 })
 
 
-btnCancelForm.addEventListener('click',()=>{
-    form.style.display='none';
+btnCancelForm.addEventListener('click', () => {
+    form.style.display = 'none';
 })
 
 
