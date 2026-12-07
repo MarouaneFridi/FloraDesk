@@ -1,8 +1,9 @@
 
 
 function validatePlant(name, scientificName, category, quantity, watering, exposition, price) {
-    const nameRegex = /^(?=.{1,31}$)[A-ZÀ-ÖØ-Þ][a-zA-ZÀ-ÖØ-öø-ÿ]* [A-ZÀ-ÖØ-Þ][a-zA-ZÀ-ÖØ-öø-ÿ]*$/;
-    const scientificRegex = /^[A-Za-zÀ-ÿ\s'-]{2,50}$/;
+
+    const nameRegex = /^(?=.{1,31}$)\p{Lu}\p{L}* \p{Lu}\p{L}*$/u;
+    const scientificRegex = /^[\p{L}\s'-]{2,50}$/u;
     const quantityRegex = /^\d+$/;
     const priceRegex = /^\d+(\.\d{1,2})?$/;
 
