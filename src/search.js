@@ -3,7 +3,7 @@ const searchesContainer = document.querySelector('#searches-Container')
 const searchInput = document.querySelector('#search-plant')
 const filterCategory = document.querySelector('#filter-category')
 
-searchesContainer.addEventListener('input', (event) => {
+searchesContainer.addEventListener('input', () => {
     let search = searchInput.value
     let category = filterCategory.value;
     handelSearchAndFilter(search, category)

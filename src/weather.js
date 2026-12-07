@@ -52,6 +52,7 @@ async function fetchMeteoApi(latitude = "", longitude = "") {
 function displayWheater(data) {
     const rain = data.current.precipitation;
     const wind = data.current.wind_speed_10m;
+    
     wheaterTemperature.textContent = data.current.temperature_2m;
     windSpeed.textContent = data.current.wind_speed_10m
     perciption.textContent = data.daily.precipitation_sum[0];

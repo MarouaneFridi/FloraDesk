@@ -1,10 +1,10 @@
-let plants = getFromLS();
+let plants = getFromLS() ;
 //  console.log(plants);
 
 
 
-function init() {
-    fetchdata()
+ async function init() {
+   await fetchdata()
     initStatistics()
     CRUDInit(plants)
 }

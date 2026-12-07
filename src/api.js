@@ -13,6 +13,7 @@ async function fetchdata() {
         let data = await response.json()
         if (plants.length == 0) {
             saveToLS(data.plants)
+              plants = getFromLS();
         }
     }
     catch (error) {
